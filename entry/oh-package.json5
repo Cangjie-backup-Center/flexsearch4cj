@@ -6,7 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "flexsearch": "file:../flexsearch"
+    '@cangjie-tpc/flexsearch': "file:../flexsearch"
   }
 }
 

@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.2-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-NA-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -70,7 +70,7 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 1. 通过module引入
     1. 克隆下载项目
     2. 将 flexsearch 模块拷贝到应用项目下
-    3. 修改自身应用 entry 下的 oh-package.json5 文件，在 dependencies 字段添加 "flexsearch": "file:../flexsearch"
+    3. 修改自身应用 entry 下的 oh-package.json5 文件，在 dependencies 字段添加 '@cangjie-tpc/flexsearch': "file:../flexsearch"
        ```json
        {
           "name": "entry",
@@ -80,14 +80,15 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
           "author": "",
           "license": "",
           "dependencies": {
-            "flexsearch": "file:../flexsearch"
+           "@cangjie-tpc/flexsearch": "file:../flexsearch"
           }
         }
        ```
-    4. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，在 [dependencies] 字段下添加 flexsearch = {path = "../../../../flexsearch/src/main/cangjie", version = "1.0.0"}
+    4. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，在 [dependencies] 字段下添加 flexsearch = {path = "${cangjie_tpc_flexsearch}"}
        ```toml
-       [dependencies]
-           flexsearch = {path = "../../../../flexsearch/src/main/cangjie", version = "1.0.0"}
+       [[dependencies]
+        [dependencies.flexsearch]
+        path = "${cangjie_tpc_flexsearch}"
        ```
     5. 在项目中使用 import flexsearch.* 引用flexsearch项目
        ```cangjie
@@ -226,9 +227,8 @@ index.importIndex("oos", data)
 
 在下述版本验证通过：
 
-    DevEco Studio 5.0.3 Release(5.0.9.300)      
-    Cangjie Support Plugin 5.0.9.100      
-    Cangjie Compiler: 0.53.18 (cjnative)
+    IDE: DevEco Studio 5.1.0 Release(Build Version: 5.1.0.828)
+    Cangjie Support Plugin: DevEco Studio-Cangjie Support Plugin 5.1.0.828
 
 ## 开源协议
 
